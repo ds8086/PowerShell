@@ -11,9 +11,10 @@ Retrieve licensed Entra users.
 Author: 
     DS
 Notes:
-    Revision 01
+    Revision 02
 Revision:
     V01: 2026.11.20 by DS :: First revision.
+    V02: 2026.12.03 by DS :: Add '-NoWelcome' to 'Connect-Entra'.
 Call From:
     PowerShell v7+ w/ Microsoft.Entra module
 
@@ -68,7 +69,7 @@ Retrieves all licensed Entra users with a disabled account.
     catch {
         if ($Error[0].Exception.Message -like "*Not connected to Microsoft Graph.*") {
             try {
-                Connect-Entra -ErrorAction Stop
+                Connect-Entra -NoWelcome -ErrorAction Stop
             }
             catch {
                 throw
